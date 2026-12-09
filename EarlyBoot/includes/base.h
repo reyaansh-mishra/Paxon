@@ -7,3 +7,8 @@
 #pragma once
 
 typedef void (*function_t)(void);
+
+static inline void HALT() {
+        while (true)
+                __asm__ volatile("yield");
+};

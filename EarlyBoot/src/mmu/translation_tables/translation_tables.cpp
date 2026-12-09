@@ -10,6 +10,7 @@ extern "C" {
         #include <TTs.h>
         #include "translation_tables.h"
         #include <utils.h>
+        #include <terminal.h>
 };
 
 
@@ -29,8 +30,10 @@ bool map_once(uintptr_t phy, uintptr_t virt, size_t step, struct PAGE_DESCRIPTOR
 };
 
 bool map_pages(uintptr_t phy, uintptr_t virt, size_t size /* PAGE SIZED ALIGNED */, enum PAGE_EXTRA_INFO page_info) {
-        if ((phy | virt | size) & (PAGE_SIZE - 1))
+        if ((phy | virt | size) & (PAGE_SIZE - 1)) {
+                print("NOT Page Sized Aligned!\n");
                 return false;           // enforce what we promised
+        };
        
         enum ATTR_INDEX attr = ATTR_NORMAL_WB;
         enum AP_FLAGS   ap   = AP_RO_EL1;
