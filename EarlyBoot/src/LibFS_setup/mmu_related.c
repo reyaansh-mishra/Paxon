@@ -23,10 +23,10 @@ void preload_libfs_init() {
 //                uint64_t phys_end   = phys_start + size_bytes;
 
                 if (desc->Type == 7) {
-                        map_pages(desc->PhysicalStart, 0x80000000 + (post_1g_offset_pages*PAGE_SIZE), desc->NumberOfPages, (enum PAGE_EXTRA_INFO)(PAGE_EL1_RW | PAGE_EXEC) /* FOR NOW ONLY */);
+                        map_pages(desc->PhysicalStart, 0x80000000 + (post_1g_offset_pages*PAGE_SIZE), desc->NumberOfPages*PAGE_SIZE, (enum PAGE_EXTRA_INFO)(PAGE_EL1_RW | PAGE_EXEC) /* FOR NOW ONLY */);
                         post_1g_offset_pages += desc->NumberOfPages;
                 } else {
-                        map_pages(desc->PhysicalStart, 0x80000000 - (pre_1g_offset_pages*PAGE_SIZE), desc->NumberOfPages, (enum PAGE_EXTRA_INFO)(PAGE_DEVICE_MMIO) /* FOR NOW ONLY */);
+                        map_pages(desc->PhysicalStart, 0x80000000 - (pre_1g_offset_pages*PAGE_SIZE), desc->NumberOfPages*PAGE_SIZE, (enum PAGE_EXTRA_INFO)(PAGE_DEVICE_MMIO) /* FOR NOW ONLY */);
                         pre_1g_offset_pages += desc->NumberOfPages;
                 };
 

@@ -66,6 +66,7 @@ void main(void) {
         printf("%d\n\n", map_pages(stack_base, stack_base , STACK_SIZE*PAGE_SIZE, PAGE_EL1_RW));
         
         printf("ExitBootServices\n");
+        refresh_mem_map();
         BS->ExitBootServices(IM, memory_map->map_key);
         print("EXITED BOOT SERVICES!!!\n");
         

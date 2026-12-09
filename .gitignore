@@ -1,3 +1,5 @@
-**/esp
+**/build
+**/qemu.log
+**/DS_Store
 **/*.fd
-**/build/
+**/*xcuserstate*
