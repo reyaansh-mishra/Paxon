@@ -22,3 +22,5 @@ enum PAGE_EXTRA_INFO {
 };
 
 bool map_pages(uintptr_t phy, uintptr_t virt, size_t size, enum PAGE_EXTRA_INFO page_info);
+
+uintptr_t get_table_base();

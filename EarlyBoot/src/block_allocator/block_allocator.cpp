@@ -4,8 +4,8 @@
  */
 
 extern "C" {
-        #include <uefi.h>
         #include <memory.h>
+        #include <terminal.h>
 }
 #include "block_allocator.hpp"
 
@@ -26,7 +26,7 @@ void* BlockAllocator::malloc(size_t pages) {
                 return NULL; // Bail Out Early
         };
 
-        printf("I Am Allocating %d Pages at 0x%p\n", pages, next);
+        print("I Am Allocating %d Pages at 0x%p\n", pages, next);
 
         void* to_ret = (void*)next;
         next += (pages*PAGE_SIZE);

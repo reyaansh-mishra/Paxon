@@ -7,6 +7,11 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		57251CA430C969340037117B /* stack.s in Sources */ = {isa = PBXBuildFile; fileRef = 57251CA330C969310037117B /* stack.s */; };
+		57251CA630C96B450037117B /* stack.h in Headers */ = {isa = PBXBuildFile; fileRef = 57251CA530C96B3E0037117B /* stack.h */; };
+		57251CA830C96C220037117B /* base.h in Headers */ = {isa = PBXBuildFile; fileRef = 57251CA730C96C1F0037117B /* base.h */; };
+		57251CAB30C975F30037117B /* mmu_related.c in Sources */ = {isa = PBXBuildFile; fileRef = 57251CAA30C975EA0037117B /* mmu_related.c */; };
+		57251CAE30C97C970037117B /* libfs.h in Headers */ = {isa = PBXBuildFile; fileRef = 57251CAD30C97C900037117B /* libfs.h */; };
 		57A00A4530B87C3100A2BA11 /* TTs.h in Headers */ = {isa = PBXBuildFile; fileRef = 571D75BD30B44773003B44B1 /* TTs.h */; };
 		57A00A4630B87C3100A2BA11 /* utils.h in Headers */ = {isa = PBXBuildFile; fileRef = 57E9319830AF26B90046046C /* utils.h */; };
 		57A00A4730B87C3100A2BA11 /* memory.h in Headers */ = {isa = PBXBuildFile; fileRef = 57AFF6F730AB288000223EA3 /* memory.h */; };
@@ -19,13 +24,15 @@
 		57A00A4E30B87C4900A2BA11 /* main.c in Sources */ = {isa = PBXBuildFile; fileRef = 57162FFE30AB06D500D7A9F9 /* main.c */; };
 		57A00A4F30B87C4900A2BA11 /* uefi_mem.c in Sources */ = {isa = PBXBuildFile; fileRef = 57CC0BC930B863CA003E62A8 /* uefi_mem.c */; };
 		57A00A5030B87C4900A2BA11 /* memory.c in Sources */ = {isa = PBXBuildFile; fileRef = 5716300030AB06D500D7A9F9 /* memory.c */; };
-		57A00A5130B87C4900A2BA11 /* build_table_4K.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 575909E930B459DF00900C33 /* build_table_4K.cpp */; };
-		57A00A5230B87C4900A2BA11 /* build_table_2M.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 571D75C330B45606003B44B1 /* build_table_2M.cpp */; };
-		57A00A5330B87C4900A2BA11 /* build_table_1G.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 571D75C130B44F65003B44B1 /* build_table_1G.cpp */; };
 		57A00A5430B87C4900A2BA11 /* translation_tables.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 571D75BB30B446AB003B44B1 /* translation_tables.cpp */; };
 		57A00A5530B87C4900A2BA11 /* GenericDescriptor.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 57D04F3030B19D1600761C84 /* GenericDescriptor.cpp */; };
 		57A00A5630B87C4900A2BA11 /* page_and_block_descriptor.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 57D04F3130B19D1600761C84 /* page_and_block_descriptor.cpp */; };
 		57A00A5730B87C4900A2BA11 /* TableDescriptor.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 57D04F3230B19D1600761C84 /* TableDescriptor.cpp */; };
+		57A00A5930B88B3000A2BA11 /* build_tables.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 57A00A5830B88B2A00A2BA11 /* build_tables.cpp */; };
+		57C6881A30B99DAE00009B1F /* mmu.h in Headers */ = {isa = PBXBuildFile; fileRef = 57C6881930B99DAA00009B1F /* mmu.h */; };
+		57C6881D30B9A50B00009B1F /* terminal.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 57C6881C30B9A50200009B1F /* terminal.cpp */; };
+		57C6881F30B9A55500009B1F /* terminal.h in Sources */ = {isa = PBXBuildFile; fileRef = 57C6881E30B9A55200009B1F /* terminal.h */; };
+		57C6882130B9AE0400009B1F /* mmu.s in Sources */ = {isa = PBXBuildFile; fileRef = 57C6882030B9AE0000009B1F /* mmu.s */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -37,12 +44,19 @@
 		571D75BB30B446AB003B44B1 /* translation_tables.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = translation_tables.cpp; sourceTree = "<group>"; };
 		571D75BD30B44773003B44B1 /* TTs.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TTs.h; sourceTree = "<group>"; };
 		571D75BF30B44AC2003B44B1 /* translation_tables.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = translation_tables.h; sourceTree = "<group>"; };
-		571D75C130B44F65003B44B1 /* build_table_1G.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = build_table_1G.cpp; sourceTree = "<group>"; };
-		571D75C330B45606003B44B1 /* build_table_2M.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = build_table_2M.cpp; sourceTree = "<group>"; };
-		575909E930B459DF00900C33 /* build_table_4K.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = build_table_4K.cpp; sourceTree = "<group>"; };
+		57251CA330C969310037117B /* stack.s */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.asm; path = stack.s; sourceTree = "<group>"; };
+		57251CA530C96B3E0037117B /* stack.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = stack.h; sourceTree = "<group>"; };
+		57251CA730C96C1F0037117B /* base.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = base.h; sourceTree = "<group>"; };
+		57251CAA30C975EA0037117B /* mmu_related.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = mmu_related.c; sourceTree = "<group>"; };
+		57251CAD30C97C900037117B /* libfs.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = libfs.h; sourceTree = "<group>"; };
+		57A00A5830B88B2A00A2BA11 /* build_tables.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = build_tables.cpp; sourceTree = "<group>"; };
 		57AFF6E030AB26CE00223EA3 /* libEarlyBoot.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libEarlyBoot.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		57AFF6F730AB288000223EA3 /* memory.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = memory.h; sourceTree = "<group>"; };
 		57AFF6F830AB288000223EA3 /* uefi.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = uefi.h; sourceTree = "<group>"; };
+		57C6881930B99DAA00009B1F /* mmu.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = mmu.h; sourceTree = "<group>"; };
+		57C6881C30B9A50200009B1F /* terminal.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = terminal.cpp; sourceTree = "<group>"; };
+		57C6881E30B9A55200009B1F /* terminal.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = terminal.h; sourceTree = "<group>"; };
+		57C6882030B9AE0000009B1F /* mmu.s */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.asm; path = mmu.s; sourceTree = "<group>"; };
 		57CC0BC930B863CA003E62A8 /* uefi_mem.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = uefi_mem.c; sourceTree = "<group>"; };
 		57D04F3030B19D1600761C84 /* GenericDescriptor.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = GenericDescriptor.cpp; sourceTree = "<group>"; };
 		57D04F3130B19D1600761C84 /* page_and_block_descriptor.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = page_and_block_descriptor.cpp; sourceTree = "<group>"; };
@@ -104,9 +118,7 @@
 			isa = PBXGroup;
 			children = (
 				571D75BF30B44AC2003B44B1 /* translation_tables.h */,
-				575909E930B459DF00900C33 /* build_table_4K.cpp */,
-				571D75C330B45606003B44B1 /* build_table_2M.cpp */,
-				571D75C130B44F65003B44B1 /* build_table_1G.cpp */,
+				57A00A5830B88B2A00A2BA11 /* build_tables.cpp */,
 				571D75BB30B446AB003B44B1 /* translation_tables.cpp */,
 				5716300330AB06D500D7A9F9 /* descriptors */,
 			);
@@ -116,6 +128,7 @@
 		5716300730AB06D500D7A9F9 /* mmu */ = {
 			isa = PBXGroup;
 			children = (
+				57C6882030B9AE0000009B1F /* mmu.s */,
 				5716300530AB06D500D7A9F9 /* translation_tables */,
 			);
 			path = mmu;
@@ -124,10 +137,13 @@
 		5716300830AB06D500D7A9F9 /* src */ = {
 			isa = PBXGroup;
 			children = (
-				57162FFD30AB06D500D7A9F9 /* block_allocator */,
 				57162FFF30AB06D500D7A9F9 /* boot */,
+				57162FFD30AB06D500D7A9F9 /* block_allocator */,
 				5716300130AB06D500D7A9F9 /* memory */,
 				5716300730AB06D500D7A9F9 /* mmu */,
+				57251CA930C975E10037117B /* LibFS_setup */,
+				57C6881C30B9A50200009B1F /* terminal.cpp */,
+				57251CA330C969310037117B /* stack.s */,
 			);
 			path = src;
 			sourceTree = "<group>";
@@ -139,6 +155,14 @@
 				5716300830AB06D500D7A9F9 /* src */,
 			);
 			path = EarlyBoot;
+			sourceTree = "<group>";
+		};
+		57251CA930C975E10037117B /* LibFS_setup */ = {
+			isa = PBXGroup;
+			children = (
+				57251CAA30C975EA0037117B /* mmu_related.c */,
+			);
+			path = LibFS_setup;
 			sourceTree = "<group>";
 		};
 		57AECAE730AB050100E32119 = {
@@ -160,6 +184,11 @@
 		57AFF6F930AB288000223EA3 /* includes */ = {
 			isa = PBXGroup;
 			children = (
+				57251CAD30C97C900037117B /* libfs.h */,
+				57251CA730C96C1F0037117B /* base.h */,
+				57251CA530C96B3E0037117B /* stack.h */,
+				57C6881E30B9A55200009B1F /* terminal.h */,
+				57C6881930B99DAA00009B1F /* mmu.h */,
 				571D75BD30B44773003B44B1 /* TTs.h */,
 				57E9319830AF26B90046046C /* utils.h */,
 				57AFF6F730AB288000223EA3 /* memory.h */,
@@ -177,10 +206,14 @@
 			files = (
 				57A00A4530B87C3100A2BA11 /* TTs.h in Headers */,
 				57A00A4630B87C3100A2BA11 /* utils.h in Headers */,
+				57251CA830C96C220037117B /* base.h in Headers */,
 				57A00A4730B87C3100A2BA11 /* memory.h in Headers */,
 				57A00A4830B87C3100A2BA11 /* uefi.h in Headers */,
 				57A00A4930B87C3100A2BA11 /* block_allocator.hpp in Headers */,
+				57251CA630C96B450037117B /* stack.h in Headers */,
 				57A00A4A30B87C3100A2BA11 /* translation_tables.h in Headers */,
+				57C6881A30B99DAE00009B1F /* mmu.h in Headers */,
+				57251CAE30C97C970037117B /* libfs.h in Headers */,
 				57A00A4B30B87C3100A2BA11 /* descriptor_formats.h in Headers */,
 				57A00A4C30B87C3100A2BA11 /* descriptors.hpp in Headers */,
 			);
@@ -220,6 +253,7 @@
 				TargetAttributes = {
 					57AFF6DF30AB26CE00223EA3 = {
 						CreatedOnToolsVersion = 26.5;
+						LastSwiftMigration = 2660;
 					};
 				};
 			};
@@ -272,14 +306,17 @@
 				57A00A4D30B87C4900A2BA11 /* block_allocator.cpp in Sources */,
 				57A00A4E30B87C4900A2BA11 /* main.c in Sources */,
 				57A00A4F30B87C4900A2BA11 /* uefi_mem.c in Sources */,
+				57251CAB30C975F30037117B /* mmu_related.c in Sources */,
 				57A00A5030B87C4900A2BA11 /* memory.c in Sources */,
-				57A00A5130B87C4900A2BA11 /* build_table_4K.cpp in Sources */,
-				57A00A5230B87C4900A2BA11 /* build_table_2M.cpp in Sources */,
-				57A00A5330B87C4900A2BA11 /* build_table_1G.cpp in Sources */,
+				57A00A5930B88B3000A2BA11 /* build_tables.cpp in Sources */,
+				57251CA430C969340037117B /* stack.s in Sources */,
 				57A00A5430B87C4900A2BA11 /* translation_tables.cpp in Sources */,
 				57A00A5530B87C4900A2BA11 /* GenericDescriptor.cpp in Sources */,
 				57A00A5630B87C4900A2BA11 /* page_and_block_descriptor.cpp in Sources */,
+				57C6881F30B9A55500009B1F /* terminal.h in Sources */,
+				57C6882130B9AE0400009B1F /* mmu.s in Sources */,
 				57A00A5730B87C4900A2BA11 /* TableDescriptor.cpp in Sources */,
+				57C6881D30B9A50B00009B1F /* terminal.cpp in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -405,6 +442,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CLANG_CXX_LANGUAGE_STANDARD = "c++23";
+				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COMPILER_INDEX_STORE_ENABLE = YES;
 				DEAD_CODE_STRIPPING = YES;
@@ -431,6 +469,8 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
 			};
 			name = Debug;
 		};
@@ -438,6 +478,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CLANG_CXX_LANGUAGE_STANDARD = "c++23";
+				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COMPILER_INDEX_STORE_ENABLE = YES;
 				DEAD_CODE_STRIPPING = YES;
@@ -464,6 +505,7 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 6.0;
 			};
 			name = Release;
 		};

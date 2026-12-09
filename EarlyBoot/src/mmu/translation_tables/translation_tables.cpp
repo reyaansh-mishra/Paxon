@@ -30,14 +30,14 @@ bool map_once(uintptr_t phy, uintptr_t virt, size_t step, struct PAGE_DESCRIPTOR
 
 bool map_pages(uintptr_t phy, uintptr_t virt, size_t size /* PAGE SIZED ALIGNED */, enum PAGE_EXTRA_INFO page_info) {
         if ((phy | virt | size) & (PAGE_SIZE - 1))
-                return false;           // enforce what the comment promised
+                return false;           // enforce what we promised
        
         enum ATTR_INDEX attr = ATTR_NORMAL_WB;
         enum AP_FLAGS   ap   = AP_RO_EL1;
         bool            exec = false;
         
         if (page_info & PAGE_DEVICE_MMIO) {
-                attr = ATTR_DEVICE_nGnRE;
+                attr = ATTR_DEVICE_nGnRnE;
         };
         if (page_info & PAGE_EL1_RW) {
                 ap = AP_RW_EL1;
