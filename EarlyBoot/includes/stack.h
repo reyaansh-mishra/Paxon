@@ -7,4 +7,4 @@
 #pragma once
 #include <base.h>
 
-void enable_stack(void* stack_top, function_t jmp_addr);
+[[noreturn]] void enable_stack(void* stack_top, function_t jmp_addr);

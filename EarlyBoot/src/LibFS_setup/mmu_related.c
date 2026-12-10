@@ -36,6 +36,7 @@ void preload_libfs_init() {
                                        };
                         post_1g_offset_pages += desc->NumberOfPages;
                 } else {
+                        pre_1g_offset_pages += desc->NumberOfPages;
                         if (!map_pages(
                                   desc->PhysicalStart,
                                   0x80000000 - (pre_1g_offset_pages*PAGE_SIZE),
@@ -45,7 +46,6 @@ void preload_libfs_init() {
                                                print("LibFS PreInit: Memory Map Failed! -1\n");
                                                HALT();
                                        };
-                        pre_1g_offset_pages += desc->NumberOfPages;
                 };
 
                 // Advance by the firmware-reported descriptor size, NOT sizeof(*desc)

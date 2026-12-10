@@ -13,20 +13,43 @@ extern "C" {
         #include <terminal.h>
 };
 
+static void print_page_descriptor_info(struct PAGE_DESCRIPTOR_INFO *info) {
+        print("PAGE_DESCRIPTOR_INFO {\n");
+
+        print("    level:         %u\n", info->level);
+        print("    attr_index:    %u\n", info->attr_index);
+        print("    access:        %u\n", info->access);
+        print("    shareability:  %u\n", info->shareability);
+        print("    is_exec:       %s\n", info->is_exec ? "true" : "false");
+
+        print("}\n");
+};
 
 bool map_once(uintptr_t phy, uintptr_t virt, size_t step, struct PAGE_DESCRIPTOR_INFO page_info) {
         if (step == 1 GiB) {
                 page_info.level = LEVEL_L1;
-                return map_pages_1G(phy, virt, page_info);
+                if (!map_pages_1G(phy, virt, page_info))
+                        goto FAIL;
+                return true;
+                
         } else if (step == 2 MiB) {
                 page_info.level = LEVEL_L2;
-                return map_pages_2M(phy, virt, page_info);
+                if (!map_pages_2M(phy, virt, page_info))
+                        goto FAIL;
+                return true;
+                
         } else if (step == 4 KiB) {
                 page_info.level = LEVEL_L3;
-                return map_pages_4K(phy, virt, page_info);
-        }
+                if (!map_pages_4K(phy, virt, page_info))
+                        goto FAIL;
+                return true;
+                
+        } else return false;
         
-        else return false;
+        FAIL:
+                print("Mapping failed!\nphy: %p\nvirt: %p\nstep: %d\n", phy, virt, step);
+                print_page_descriptor_info(&page_info);
+                return false;
 };
 
 bool map_pages(uintptr_t phy, uintptr_t virt, size_t size /* PAGE SIZED ALIGNED */, enum PAGE_EXTRA_INFO page_info) {
@@ -69,7 +92,7 @@ bool map_pages(uintptr_t phy, uintptr_t virt, size_t size /* PAGE SIZED ALIGNED 
 
                 if (!map_once(phy, virt, step, info))
                         return false;
-
+                
                 phy += step; virt += step; size -= step;
         };
         return true;

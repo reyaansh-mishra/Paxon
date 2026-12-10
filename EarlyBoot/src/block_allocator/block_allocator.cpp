@@ -26,7 +26,7 @@ void* BlockAllocator::malloc(size_t pages) {
                 return NULL; // Bail Out Early
         };
 
-        print("I Am Allocating %d Pages at 0x%p\n", pages, next);
+//        print("I Am Allocating %d Pages at %p\n", pages, next);
 
         void* to_ret = (void*)next;
         next += (pages*PAGE_SIZE);
