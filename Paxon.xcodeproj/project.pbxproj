@@ -56,7 +56,6 @@
 		574C3D4130CAC0D6004B6C75 /* exception_vectors.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = exception_vectors.h; sourceTree = "<group>"; };
 		574C3D4530CAC136004B6C75 /* vectors.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = vectors.c; sourceTree = "<group>"; };
 		57A00A5830B88B2A00A2BA11 /* build_tables.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = build_tables.cpp; sourceTree = "<group>"; };
-		57AFF6E030AB26CE00223EA3 /* libEarlyBoot.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libEarlyBoot.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		57AFF6F730AB288000223EA3 /* memory.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = memory.h; sourceTree = "<group>"; };
 		57AFF6F830AB288000223EA3 /* uefi.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = uefi.h; sourceTree = "<group>"; };
 		57C6881930B99DAA00009B1F /* mmu.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = mmu.h; sourceTree = "<group>"; };
@@ -68,11 +67,48 @@
 		57D04F3130B19D1600761C84 /* page_and_block_descriptor.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = page_and_block_descriptor.cpp; sourceTree = "<group>"; };
 		57D04F3230B19D1600761C84 /* TableDescriptor.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = TableDescriptor.cpp; sourceTree = "<group>"; };
 		57E9319830AF26B90046046C /* utils.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = utils.h; sourceTree = "<group>"; };
+		57F206DD30CC127E00A14E71 /* libLibFS.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libLibFS.a; sourceTree = BUILT_PRODUCTS_DIR; };
+		57F206DE30CC127E00A14E71 /* libEarlyBoot.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libEarlyBoot.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		57FFD0B730AF1A59006789C6 /* descriptors.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = descriptors.hpp; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		57F206D930CC11E600A14E71 /* Exceptions for "src" folder in "LibFS" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				main.c,
+				main.h,
+				terminal.cpp,
+			);
+			target = 57F206C630CC0F4100A14E71 /* LibFS */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		57F206CE30CC104C00A14E71 /* includes */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = includes;
+			sourceTree = "<group>";
+		};
+		57F206D430CC11CC00A14E71 /* src */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				57F206D930CC11E600A14E71 /* Exceptions for "src" folder in "LibFS" target */,
+			);
+			path = src;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
 /* Begin PBXFrameworksBuildPhase section */
 		57AFF6DE30AB26CE00223EA3 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		57F206C530CC0F4100A14E71 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -185,16 +221,10 @@
 			isa = PBXGroup;
 			children = (
 				5716301130AB06D500D7A9F9 /* EarlyBoot */,
-				57AFF6E130AB26CE00223EA3 /* Products */,
+				57F206CD30CC102F00A14E71 /* LibFS */,
+				57F206DD30CC127E00A14E71 /* libLibFS.a */,
+				57F206DE30CC127E00A14E71 /* libEarlyBoot.a */,
 			);
-			sourceTree = "<group>";
-		};
-		57AFF6E130AB26CE00223EA3 /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				57AFF6E030AB26CE00223EA3 /* libEarlyBoot.a */,
-			);
-			name = Products;
 			sourceTree = "<group>";
 		};
 		57AFF6F930AB288000223EA3 /* includes */ = {
@@ -212,6 +242,15 @@
 				574C3D4130CAC0D6004B6C75 /* exception_vectors.h */,
 			);
 			path = includes;
+			sourceTree = "<group>";
+		};
+		57F206CD30CC102F00A14E71 /* LibFS */ = {
+			isa = PBXGroup;
+			children = (
+				57F206CE30CC104C00A14E71 /* includes */,
+				57F206D430CC11CC00A14E71 /* src */,
+			);
+			path = LibFS;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -237,6 +276,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		57F206C330CC0F4100A14E71 /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXHeadersBuildPhase section */
 
 /* Begin PBXNativeTarget section */
@@ -257,7 +303,26 @@
 			packageProductDependencies = (
 			);
 			productName = EarlyBootNative;
-			productReference = 57AFF6E030AB26CE00223EA3 /* libEarlyBoot.a */;
+			productReference = 57F206DE30CC127E00A14E71 /* libEarlyBoot.a */;
+			productType = "com.apple.product-type.library.static";
+		};
+		57F206C630CC0F4100A14E71 /* LibFS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 57F206CA30CC0F4100A14E71 /* Build configuration list for PBXNativeTarget "LibFS" */;
+			buildPhases = (
+				57F206C330CC0F4100A14E71 /* Headers */,
+				57F206C430CC0F4100A14E71 /* Sources */,
+				57F206C530CC0F4100A14E71 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = LibFS;
+			packageProductDependencies = (
+			);
+			productName = LibFS;
+			productReference = 57F206DD30CC127E00A14E71 /* libLibFS.a */;
 			productType = "com.apple.product-type.library.static";
 		};
 /* End PBXNativeTarget section */
@@ -273,6 +338,9 @@
 						CreatedOnToolsVersion = 26.5;
 						LastSwiftMigration = 2660;
 					};
+					57F206C630CC0F4100A14E71 = {
+						CreatedOnToolsVersion = 26.6;
+					};
 				};
 			};
 			buildConfigurationList = 57AECAEB30AB050100E32119 /* Build configuration list for PBXProject "Paxon" */;
@@ -285,11 +353,12 @@
 			mainGroup = 57AECAE730AB050100E32119;
 			minimizedProjectReferenceProxies = 1;
 			preferredProjectObjectVersion = 77;
-			productRefGroup = 57AFF6E130AB26CE00223EA3 /* Products */;
+			productRefGroup = 57AECAE730AB050100E32119;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				57AFF6DF30AB26CE00223EA3 /* EarlyBoot */,
+				57F206C630CC0F4100A14E71 /* LibFS */,
 			);
 		};
 /* End PBXProject section */
@@ -340,6 +409,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		57F206C430CC0F4100A14E71 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
@@ -350,7 +426,7 @@
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_CXX_LANGUAGE_STANDARD = "c++23";
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_ENABLE_OBJC_WEAK = YES;
@@ -383,7 +459,7 @@
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_C_LANGUAGE_STANDARD = c23;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_OPTIMIZATION_LEVEL = 0;
@@ -411,7 +487,7 @@
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_CXX_LANGUAGE_STANDARD = "c++23";
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_ENABLE_OBJC_WEAK = YES;
@@ -444,7 +520,7 @@
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_C_LANGUAGE_STANDARD = c23;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
@@ -529,6 +605,66 @@
 			};
 			name = Release;
 		};
+		57F206C830CC0F4100A14E71 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_CXX_LANGUAGE_STANDARD = "c++23";
+				CODE_SIGN_STYLE = Automatic;
+				EXECUTABLE_PREFIX = lib;
+				GCC_C_LANGUAGE_STANDARD = c23;
+				HEADER_SEARCH_PATHS = "\"$(SRCROOT)/LibFS/includes\"";
+				MACOSX_DEPLOYMENT_TARGET = 26.5;
+				OTHER_CFLAGS = (
+					"-target",
+					"aarch64-pc-win32-coff",
+					"-ffreestanding",
+					"-fno-stack-protector",
+					"-fno-unwind-tables",
+					"-fno-asynchronous-unwind-tables",
+					"-fshort-wchar",
+				);
+				OTHER_CPLUSPLUSFLAGS = (
+					"$(OTHER_CFLAGS)",
+					"-nostdinc++",
+					"-fno-exceptions",
+					"-fno-rtti",
+				);
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		57F206C930CC0F4100A14E71 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_CXX_LANGUAGE_STANDARD = "c++23";
+				CODE_SIGN_STYLE = Automatic;
+				EXECUTABLE_PREFIX = lib;
+				GCC_C_LANGUAGE_STANDARD = c23;
+				HEADER_SEARCH_PATHS = "\"$(SRCROOT)/LibFS/includes\"";
+				MACOSX_DEPLOYMENT_TARGET = 26.5;
+				OTHER_CFLAGS = (
+					"-target",
+					"aarch64-pc-win32-coff",
+					"-ffreestanding",
+					"-fno-stack-protector",
+					"-fno-unwind-tables",
+					"-fno-asynchronous-unwind-tables",
+					"-fshort-wchar",
+				);
+				OTHER_CPLUSPLUSFLAGS = (
+					"$(OTHER_CFLAGS)",
+					"-nostdinc++",
+					"-fno-exceptions",
+					"-fno-rtti",
+				);
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -546,6 +682,15 @@
 			buildConfigurations = (
 				57AFF6E230AB26CE00223EA3 /* Debug */,
 				57AFF6E330AB26CE00223EA3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		57F206CA30CC0F4100A14E71 /* Build configuration list for PBXNativeTarget "LibFS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				57F206C830CC0F4100A14E71 /* Debug */,
+				57F206C930CC0F4100A14E71 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

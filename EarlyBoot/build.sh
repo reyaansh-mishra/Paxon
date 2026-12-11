@@ -3,8 +3,8 @@
 set -euo pipefail
 
 # ---------- config ----------
-NAME="paxon"
-PROJ="Paxon"
+NAME="EarlyBoot"
+PROJ="EarlyBoot"
 TARGET="aarch64-pc-win32-coff"
 SRC_DIR="src"
 INC_DIRS=(includes .)
@@ -107,6 +107,7 @@ do_build() {
         else
                 echo "nothing to do"
         fi
+	cp -rv ${BIN} esp/EFI/BOOT/BOOTAA64.EFI
 }
 
 case "${1:-build}" in

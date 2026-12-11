@@ -35,12 +35,10 @@
 
 .macro enable_mmu
         mrs x4, sctlr_el1
+        bic x4, x4, #(1<<19)
         orr x4, x4, #1
-        /* LATER
-                orr x0, x0, #(1 << 0)
-                orr x0, x0, #(1 << 2)
-                orr x0, x0, #(1 << 12)
-        */
+        orr x4, x4, #(1<<12)    // SCTLR.I
+        orr x4, x4, #(1<<2)     // SCTLR.C
         msr sctlr_el1, x4
         cleanup
 .endm

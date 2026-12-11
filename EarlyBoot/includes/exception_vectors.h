@@ -8,5 +8,5 @@
 
 void install_exception_vectors();
 
-[[noreturn]] void SYNC_EL1(uintptr_t PC, uintptr_t ESR, uintptr_t ELR, uintptr_t SPSR, uintptr_t PSTATE);
-[[noreturn]] void SERR_EL1(uintptr_t PC, uintptr_t ESR, uintptr_t ELR, uintptr_t SPSR, uintptr_t PSTATE);
+[[noreturn]] void SYNC_EL1(uintptr_t PC, uintptr_t ESR, uintptr_t ELR, uintptr_t FAR);
+[[noreturn]] void SERR_EL1(uintptr_t PC, uintptr_t ESR, uintptr_t ELR);
